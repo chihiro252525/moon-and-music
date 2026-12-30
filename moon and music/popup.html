@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOON &amp; MUSIC</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="sky-bg" aria-hidden="true"></div>
+
+    <main class="container">
+      <!-- ヘッダー -->
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">☾</span>
+          <h1 class="brand-title">MOON &amp; MUSIC</h1>
+        </div>
+        <p id="today-date" class="date-text">----年--月--日</p>
+      </header>
+
+      <!-- 今日の月の情報セクション（オフラインで利用可能） -->
+      <section class="card moon-card" aria-labelledby="moon-section-title">
+        <div class="card-top">
+          <h2 id="moon-section-title" class="section-label">TODAY'S MOON</h2>
+          <span class="mode-badge offline-badge" title="インターネット接続なしで利用できます">
+            オフライン可
+          </span>
+        </div>
+
+        <div class="moon-main">
+          <div id="moon-visual" class="moon-visual"></div>
+
+          <div class="moon-details">
+            <p id="moon-phase-name" class="moon-phase-name">読み込み中…</p>
+            <p id="moon-phase-en" class="moon-phase-en"></p>
+
+            <dl class="moon-metrics">
+              <div class="metric-item">
+                <dt>月齢</dt>
+                <dd id="moon-age">--.- 日</dd>
+              </div>
+              <div class="metric-item">
+                <dt>照明</dt>
+                <dd id="moon-illumination">--.-%</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <p id="moon-description" class="moon-description"></p>
+        <p id="moon-countdown" class="moon-countdown"></p>
+      </section>
+
+      <!-- 月に関連する音楽の紹介セクション -->
+      <section class="card music-card" aria-labelledby="music-section-title">
+        <div class="card-top">
+          <h2 id="music-section-title" class="section-label">TONIGHT'S SONG</h2>
+          <div class="song-tags">
+            <span id="song-language" class="tag">--</span>
+            <span id="song-genre" class="tag tag-muted">--</span>
+          </div>
+        </div>
+
+        <div id="song-info" class="song-info">
+          <p id="song-title" class="song-title">読み込み中…</p>
+          <p id="song-artist" class="song-artist"></p>
+        </div>
+
+        <!-- 再生リンク（オンラインが必要） -->
+        <div class="listen-section">
+          <div class="listen-header">
+            <span class="listen-label">楽曲を聴く</span>
+            <span id="network-status" class="mode-badge online-badge">要ネット接続</span>
+          </div>
+
+          <div class="link-row">
+            <a
+              id="spotify-link"
+              class="service-btn spotify-btn"
+              href="https://open.spotify.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.42a.62.62 0 0 1-.86.2c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.74 1.11a.62.62 0 0 1 .2.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 0 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.33a.78.78 0 0 1 .25 1.07Zm.1-2.83c-3.22-1.91-8.54-2.09-11.61-1.15a.93.93 0 1 1-.54-1.78c3.53-1.07 9.4-.86 13.11 1.34a.93.93 0 0 1-.96 1.59Z"
+                />
+              </svg>
+              Spotify
+            </a>
+
+            <a
+              id="youtube-link"
+              class="service-btn youtube-btn"
+              href="https://www.youtube.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M21.6 7.2a2.76 2.76 0 0 0-1.94-1.95C17.95 4.8 12 4.8 12 4.8s-5.95 0-7.66.45A2.76 2.76 0 0 0 2.4 7.2 28.9 28.9 0 0 0 2 12a28.9 28.9 0 0 0 .4 4.8 2.76 2.76 0 0 0 1.94 1.95c1.71.45 7.66.45 7.66.45s5.95 0 7.66-.45a2.76 2.76 0 0 0 1.94-1.95A28.9 28.9 0 0 0 22 12a28.9 28.9 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2L10 15.2Z"
+                />
+              </svg>
+              YouTube
+            </a>
+          </div>
+
+          <p id="offline-note" class="offline-note" hidden>
+            現在オフラインです。楽曲の再生にはインターネット接続が必要です。
+          </p>
+        </div>
+
+        <button id="another-song-btn" class="another-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M20 11a8 8 0 1 0 2 5.3M20 4v7h-7"
+            />
+          </svg>
+          Another Song
+        </button>
+
+        <button
+          id="customize-songs-toggle"
+          class="customize-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="song-customizer"
+        >
+          楽曲をカスタマイズ
+        </button>
+
+        <section id="song-customizer" class="song-customizer" aria-labelledby="customizer-title" hidden>
+          <h3 id="customizer-title" class="customizer-title">自分の楽曲を追加</h3>
+          <p id="customizer-status" class="customizer-status" role="status" aria-live="polite"></p>
+
+          <form id="custom-song-form" class="custom-song-form">
+            <label class="form-field">
+              曲名
+              <input id="custom-song-title" name="title" type="text" maxlength="100" required />
+            </label>
+            <label class="form-field">
+              アーティスト名
+              <input id="custom-song-artist" name="artist" type="text" maxlength="100" required />
+            </label>
+            <div class="form-row">
+              <label class="form-field">
+                言語
+                <select id="custom-song-language" name="language">
+                  <option value="日本語">日本語</option>
+                  <option value="English">English</option>
+                  <option value="その他">その他</option>
+                </select>
+              </label>
+              <label class="form-field">
+                ジャンル
+                <input id="custom-song-genre" name="genre" type="text" maxlength="60" placeholder="未分類" />
+              </label>
+            </div>
+            <button class="save-song-btn" type="submit">楽曲を追加</button>
+          </form>
+
+          <h3 class="customizer-title custom-song-list-title">追加した楽曲</h3>
+          <ul id="custom-song-list" class="custom-song-list"></ul>
+        </section>
+      </section>
+
+      <!-- フッター（オフライン/オンライン機能の違いを簡潔に案内） -->
+      <footer class="footer">
+        <span>月齢・曲紹介：オフライン対応</span>
+        <span class="footer-sep" aria-hidden="true">・</span>
+        <span>再生リンク：オンライン必要</span>
+      </footer>
+    </main>
+
+    <script src="moon.js"></script>
+    <script src="songs.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
